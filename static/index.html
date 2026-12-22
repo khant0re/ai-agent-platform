@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Local AI business analytics agent with read-only MCP tools and synthetic sales data">
+  <title>Atlas — Analytics workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="mark">a</span><span>atlas<span class="brand-dot">.</span></span></a>
+    <p class="aside-label">WORKSPACE</p>
+    <nav aria-label="Workspace">
+      <a class="nav active" href="#assistant"><span aria-hidden="true">✳</span> AI analyst</a>
+      <a class="nav" href="#overview"><span aria-hidden="true">▥</span> Sales overview</a>
+      <a class="nav" href="/docs" target="_blank" rel="noopener"><span aria-hidden="true">⌘</span> API reference ↗</a>
+    </nav>
+    <div class="connection"><span class="status-dot"></span><div><strong id="connection">Connecting</strong><small>Read-only MCP tools</small></div></div>
+    <div class="aside-footer"><span class="avatar">K</span><div><strong>Demo workspace</strong><small>Synthetic data only</small></div></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <span class="breadcrumb">Workspace <span>/</span> <strong>AI analyst</strong></span>
+      <div class="top-actions"><span class="data-label"><i></i> Sample dataset</span><label for="mode">Mode</label><select id="mode"><option value="demo">Demo agent</option><option value="llm" disabled>LLM · not configured</option></select></div>
+    </header>
+    <div class="page">
+      <section class="welcome">
+        <div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h1>Make sense of your sales.</h1><p>Ask questions about six months of sample commerce data. Follow each tool call and see the evidence behind the answer.</p></div>
+        <span class="date-tag">Jan – Jun 2026</span>
+      </section>
+      <div class="workspace">
+        <section id="assistant" class="panel assistant-panel" aria-labelledby="assistant-title">
+          <header class="panel-head">
+            <div class="agent-icon">✳</div><div><h2 id="assistant-title">Atlas Assistant</h2><p id="mode-description">Deterministic demo · no API key required</p></div>
+            <button id="clear" type="button" class="secondary">New analysis</button>
+          </header>
+          <div id="conversation" class="conversation" aria-live="polite">
+            <div id="intro" class="intro">
+              <div class="hero-symbol">✳</div>
+              <h3>What would you like to explore?</h3>
+              <p>Start with an example or ask about revenue, products, regions and trends.</p>
+              <div class="suggestions">
+                <button data-question="Summarize total sales revenue."><span>↗</span><strong>Sales summary</strong><small>Revenue and average order value</small></button>
+                <button data-question="Show monthly sales growth."><span>▥</span><strong>Monthly trends</strong><small>Compare revenue over time</small></button>
+                <button data-question="Which products lead by revenue?"><span>◎</span><strong>Top products</strong><small>Rank products by sales</small></button>
+                <button data-question="Compare sales across regions."><span>◇</span><strong>Regional sales</strong><small>Explore city-level results</small></button>
+              </div>
+            </div>
+          </div>
+          <form id="ask-form" class="composer">
+            <label class="sr-only" for="question">Question</label>
+            <div class="input-wrap"><textarea id="question" rows="2" maxlength="600" placeholder="Ask about June revenue, top products, regions…" required></textarea><button id="send" type="submit" title="Run analysis" aria-label="Run analysis">↑</button></div>
+            <p>Each question is independent. Demo mode uses fixed routing and real MCP calls.</p>
+          </form>
+        </section>
+        <section id="overview" class="overview" aria-labelledby="overview-title">
+          <div class="overview-title"><div><h2 id="overview-title">Sales snapshot</h2><p>Completed orders · KZT</p></div><span class="live-pill"><i></i> Sample</span></div>
+          <div id="metric-grid" class="metrics">
+            <article class="metric"><p>Total revenue</p><strong id="revenue">—</strong><small>Gross sales</small></article>
+            <article class="metric"><p>Orders</p><strong id="orders">—</strong><small>Completed</small></article>
+            <article class="metric"><p>Average order</p><strong id="average">—</strong><small>Per order</small></article>
+            <article class="metric"><p>Units sold</p><strong id="units">—</strong><small>Across all products</small></article>
+          </div>
+          <article class="panel chart-panel"><div class="chart-heading"><h3>Revenue by month</h3><span id="trend">—</span></div><div id="chart" class="chart" role="img" aria-label="Monthly revenue chart"></div><div class="chart-footer">January – June 2026 <span>Revenue in KZT</span></div></article>
+          <article class="panel rank-panel"><h3>Top products</h3><div id="ranking"></div></article>
+          <p id="overview-error" class="error" role="alert"></p>
+        </section>
+      </div>
+      <footer>Atlas Analytics · Portfolio sandbox <span>FastAPI / MCP / SQLite</span></footer>
+    </div>
+  </main>
+</body>
+</html>
